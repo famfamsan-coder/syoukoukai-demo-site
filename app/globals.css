@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Leaflet地図の高さを確保 */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* selectのデフォルト矢印を非表示にしてカスタム矢印を使う場合 */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+}
