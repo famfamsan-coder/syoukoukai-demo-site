@@ -141,6 +141,25 @@ Googleマップで対象住所を検索し、URLの `@35.XXXX,139.XXXX` の部�
 
 ---
 
+## Deploy
+
+このプロジェクトは Next.js で作成されています。
+
+**Vercelで公開する場合**
+
+1. Vercelにログイン
+   https://vercel.com
+
+2. **Add New Project** をクリック
+
+3. GitHubリポジトリを選択
+   `syoukoukai-demo-site`
+
+4. **Deploy** をクリック
+   自動で公開されます。
+
+---
+
 ## 今後の拡張案
 
 - **CSV インポート機能**: `stores.json` の代わりにCSVを読み込む管理ページ
