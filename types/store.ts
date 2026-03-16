@@ -21,6 +21,11 @@ export type Store = {
   lng: number | null;
   /** 備考 */
   note?: string;
+  /**
+   * 営業時間 例: "10:00-18:00"
+   * 複数記載も可 例: "平日 9:00-17:00 / 土日 10:00-16:00"
+   */
+  hours?: string;
   /** 公開フラグ（falseの場合は一覧非表示） */
   published: boolean;
 };
@@ -35,4 +40,6 @@ export type FilterState = {
   keyword: string;
   district: string;
   category: string;
+  openNow: boolean;
+  favoritesOnly: boolean;
 };

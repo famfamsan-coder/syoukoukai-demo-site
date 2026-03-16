@@ -5,11 +5,8 @@
 /**
  * 店舗データからGoogleマップのURLを生成する
  *
- * - lat/lng がある場合 → 座標クエリ（精度が高い）
- *   例: https://www.google.com/maps/search/?api=1&query=35.7758,139.1987
- *
- * - lat/lng が null の場合 → 住所クエリ（Googleマップが住所検索）
- *   例: https://www.google.com/maps/search/?api=1&query=東京都西多摩郡日の出町平井2704
+ * 住所で検索することで、Googleマップが実際の店舗ピンを表示できるようにする。
+ * 例: https://www.google.com/maps/search/?api=1&query=東京都西多摩郡日の出町平井2704
  */
 export function buildGoogleMapsUrl(
   lat: number | null,
@@ -18,11 +15,6 @@ export function buildGoogleMapsUrl(
 ): string {
   const BASE = "https://www.google.com/maps/search/?api=1&query=";
 
-  if (lat !== null && lng !== null) {
-    // 座標が有効な場合は lat,lng で検索（最も精度が高い）
-    return `${BASE}${lat},${lng}`;
-  }
-
-  // 座標がない場合は住所文字列で検索
+  // 住所で検索（座標のみだと店舗ピンが立たないため）
   return `${BASE}${encodeURIComponent(address)}`;
 }

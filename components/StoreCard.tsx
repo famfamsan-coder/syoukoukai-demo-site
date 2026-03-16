@@ -12,18 +12,25 @@ import { getCategoryIcon, getCategoryColor } from "@/lib/categoryIcons";
 type Props = {
   store: StoreWithDistance;
   onClick: (store: StoreWithDistance) => void;
+  isActive?: boolean;
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: string) => void;
 };
 
-export default function StoreCard({ store, onClick }: Props) {
+export default function StoreCard({ store, onClick, isActive = false, isFavorite = false, onToggleFavorite }: Props) {
   const icon = getCategoryIcon(store.category);
   const colorClass = getCategoryColor(store.category);
 
   return (
     <div
-      className="group bg-white rounded-2xl border border-slate-100 shadow-sm
-                 hover:shadow-lg hover:-translate-y-0.5 hover:border-indigo-100
+      className={`group bg-white rounded-2xl border shadow-sm
+                 hover:shadow-lg hover:-translate-y-0.5
                  transition-all duration-200 cursor-pointer active:scale-[0.99]
-                 overflow-hidden"
+                 overflow-hidden
+                 ${isActive
+                   ? "border-indigo-400 ring-2 ring-indigo-300 shadow-indigo-100"
+                   : "border-slate-100 hover:border-indigo-100"
+                 }`}
       onClick={() => onClick(store)}
     >
       {/* カード上部 */}
@@ -40,17 +47,35 @@ export default function StoreCard({ store, onClick }: Props) {
               <h3 className="text-[15px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover:text-indigo-700 transition-colors">
                 {store.name}
               </h3>
-              {/* 距離バッジ */}
-              {store.distance !== undefined && (
-                <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-bold
-                                 text-emerald-700 bg-emerald-50 border border-emerald-200
-                                 px-2 py-0.5 rounded-full whitespace-nowrap">
-                  <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
-                  </svg>
-                  {formatDistance(store.distance)}
-                </span>
-              )}
+              <div className="flex items-center gap-1.5 shrink-0">
+                {/* お気に入りボタン */}
+                {onToggleFavorite && (
+                  <button
+                    onClick={(e) => { e.stopPropagation(); onToggleFavorite(store.id); }}
+                    aria-label={isFavorite ? "お気に入りから削除" : "お気に入りに追加"}
+                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-all
+                      ${isFavorite
+                        ? "text-rose-500 bg-rose-50"
+                        : "text-slate-300 hover:text-rose-400 hover:bg-rose-50"
+                      }`}
+                  >
+                    <svg className="w-4 h-4" fill={isFavorite ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </button>
+                )}
+                  {/* 距離バッジ */}
+                {store.distance !== undefined && (
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-bold
+                                   text-emerald-700 bg-emerald-50 border border-emerald-200
+                                   px-2 py-0.5 rounded-full whitespace-nowrap">
+                    <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
+                    </svg>
+                    {formatDistance(store.distance)}
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* タグ行 */}
@@ -89,6 +114,16 @@ export default function StoreCard({ store, onClick }: Props) {
             >
               {store.phone}
             </a>
+          </div>
+        )}
+
+        {/* 営業時間 */}
+        {store.hours && (
+          <div className="mt-1.5 flex items-center gap-2">
+            <svg className="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p className="text-xs text-slate-500">{store.hours}</p>
           </div>
         )}
       </div>

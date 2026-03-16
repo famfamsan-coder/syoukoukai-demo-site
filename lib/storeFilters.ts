@@ -40,6 +40,21 @@ export function addDistanceAndSort(
 }
 
 /**
+ * "HH:MM-HH:MM" 形式の営業時間文字列を解析して現在時刻が範囲内か判定
+ * 解析できない場合は true（不明として除外しない）
+ */
+function isOpenNow(hours?: string): boolean {
+  if (!hours) return false;
+  const match = hours.match(/(\d{1,2}):(\d{2})\s*[-~～]\s*(\d{1,2}):(\d{2})/);
+  if (!match) return false;
+  const now = new Date();
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const open  = parseInt(match[1]) * 60 + parseInt(match[2]);
+  const close = parseInt(match[3]) * 60 + parseInt(match[4]);
+  return cur >= open && cur < close;
+}
+
+/**
  * フィルタ条件で絞り込み
  */
 export function filterStores(
@@ -47,12 +62,14 @@ export function filterStores(
   filter: FilterState
 ): StoreWithDistance[] {
   return stores.filter((store) => {
-    // キーワード検索（店舗名・住所）
+    // キーワード検索（店舗名・住所・業種・備考）
     if (filter.keyword) {
       const kw = filter.keyword.toLowerCase();
       const matched =
         store.name.toLowerCase().includes(kw) ||
-        store.address.toLowerCase().includes(kw);
+        store.address.toLowerCase().includes(kw) ||
+        (store.category ?? "").toLowerCase().includes(kw) ||
+        (store.note ?? "").toLowerCase().includes(kw);
       if (!matched) return false;
     }
 
@@ -61,6 +78,9 @@ export function filterStores(
 
     // 業種絞り込み
     if (filter.category && store.category !== filter.category) return false;
+
+    // 今開いている絞り込み
+    if (filter.openNow && !isOpenNow(store.hours)) return false;
 
     return true;
   });

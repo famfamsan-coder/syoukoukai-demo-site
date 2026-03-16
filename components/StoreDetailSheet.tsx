@@ -125,6 +125,21 @@ export default function StoreDetailSheet({ store, onClose }: Props) {
                 </div>
               )}
 
+              {/* 営業時間 */}
+              {store.hours && (
+                <div className="flex items-start gap-3 bg-slate-50 rounded-xl p-3.5">
+                  <div className="w-8 h-8 bg-white rounded-lg shadow-sm flex items-center justify-center shrink-0">
+                    <svg className="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide mb-0.5">営業時間</p>
+                    <p className="text-sm text-slate-700">{store.hours}</p>
+                  </div>
+                </div>
+              )}
+
               {/* 備考 */}
               {store.note && (
                 <div className="flex items-start gap-3 bg-slate-50 rounded-xl p-3.5">

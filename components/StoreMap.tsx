@@ -24,9 +24,15 @@ L.Icon.Default.mergeOptions({
 // ----------------------------------------------------------------
 // 業種別ピンアイコンを生成
 // ----------------------------------------------------------------
-function createCategoryPin(category?: string): L.DivIcon {
+function createCategoryPin(category?: string, active = false): L.DivIcon {
   const emoji = getCategoryIcon(category);
   const color = getCategoryPinColor(category);
+  const size   = active ? 42 : 34;
+  const border = active ? "3.5px solid #fbbf24" : "2.5px solid white";
+  const shadow = active
+    ? "0 0 0 3px rgba(251,191,36,0.4), 0 6px 16px rgba(0,0,0,0.35)"
+    : "0 4px 12px rgba(0,0,0,0.25)";
+  const fontSize = active ? 20 : 16;
 
   return L.divIcon({
     className: "",
@@ -34,21 +40,21 @@ function createCategoryPin(category?: string): L.DivIcon {
       <div style="
         background: ${color};
         border-radius: 50% 50% 50% 0;
-        width: 34px;
-        height: 34px;
+        width: ${size}px;
+        height: ${size}px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 16px;
+        font-size: ${fontSize}px;
         transform: rotate(-45deg);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-        border: 2.5px solid white;
+        box-shadow: ${shadow};
+        border: ${border};
       ">
         <span style="transform: rotate(45deg); line-height: 1;">${emoji}</span>
       </div>`,
-    iconSize: [34, 34],
-    iconAnchor: [17, 34],
-    popupAnchor: [0, -38],
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -(size + 4)],
   });
 }
 
@@ -89,9 +95,10 @@ type Props = {
   stores: StoreWithDistance[];
   userLocation: { lat: number; lng: number } | null;
   onStoreClick: (store: StoreWithDistance) => void;
+  activeStoreId?: string | null;
 };
 
-export default function StoreMap({ stores, userLocation, onStoreClick }: Props) {
+export default function StoreMap({ stores, userLocation, onStoreClick, activeStoreId }: Props) {
   // 座標ありの店舗のみ（型ガード）
   const mappableStores = stores.filter(
     (s): s is StoreWithDistance & { lat: number; lng: number } =>
@@ -123,7 +130,8 @@ export default function StoreMap({ stores, userLocation, onStoreClick }: Props) 
         <Marker
           key={store.id}
           position={[store.lat, store.lng]}
-          icon={createCategoryPin(store.category)}
+          icon={createCategoryPin(store.category, store.id === activeStoreId)}
+          zIndexOffset={store.id === activeStoreId ? 500 : 0}
           eventHandlers={{ click: () => onStoreClick(store) }}
         >
           <Popup minWidth={190} maxWidth={240}>

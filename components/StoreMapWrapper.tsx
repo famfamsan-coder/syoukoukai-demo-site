@@ -28,6 +28,7 @@ type Props = {
   stores: StoreWithDistance[];
   userLocation: { lat: number; lng: number } | null;
   onStoreClick: (store: StoreWithDistance) => void;
+  activeStoreId?: string | null;
 };
 
 export default function StoreMapWrapper(props: Props) {

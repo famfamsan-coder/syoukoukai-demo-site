@@ -8,6 +8,7 @@
     "phone": "",
     "lat": 35.743176,
     "lng": 139.257858,
+    "hours": "09:00-18:00",
     "note": "",
     "published": true
   },
@@ -20,6 +21,7 @@
     "phone": "",
     "lat": 35.741837,
     "lng": 139.256287,
+    "hours": "11:00-21:00",
     "note": "",
     "published": true
   },
@@ -32,6 +34,7 @@
     "phone": "",
     "lat": 35.740391,
     "lng": 139.2556,
+    "hours": "10:00-19:00",
     "note": "",
     "published": true
   },
@@ -44,6 +47,7 @@
     "phone": "",
     "lat": 35.73764,
     "lng": 139.259338,
+    "hours": "08:00-18:00",
     "note": "",
     "published": true
   },
@@ -68,6 +72,7 @@
     "phone": "",
     "lat": 35.740391,
     "lng": 139.2556,
+    "hours": "09:00-18:00",
     "note": "",
     "published": true
   },

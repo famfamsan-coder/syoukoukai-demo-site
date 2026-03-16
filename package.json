@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "geocode": "tsx scripts/geocodeStores.ts"
+    "geocode": "tsx scripts/geocodeStores.ts",
+    "import-csv": "tsx scripts/csv-to-stores.ts"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.21",
